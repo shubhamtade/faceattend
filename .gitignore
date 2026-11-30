@@ -1,0 +1,39 @@
+# --- secrets / local config ---
+.env
+.env.*
+!.env.example
+*.key
+.key
+*.pem
+!**/certifi/cacert.pem
+
+# --- dependencies & build output ---
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+coverage/
+.coverage
+
+# --- logs & OS files ---
+*.log
+.DS_Store
+Thumbs.db
+
+# --- local dev tooling (private notes / chat history) ---
+.claude/
+CLAUDE.md
+
+# packaged app / installer output
+desktop/release/
+backend/build/
+backend/dist/
+
+# private interview prep
+project-guide/05-interview-questions.md
+project-guide/06-quick-revision-cheatsheet.md

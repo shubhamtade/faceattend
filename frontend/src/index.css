@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-slate-50 text-slate-800 antialiased; font-family: Inter, system-ui, 'Segoe UI', Roboto, sans-serif; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm; }
+  .btn-secondary { @apply btn bg-white text-slate-700 border border-slate-300 hover:bg-slate-50; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 disabled:bg-slate-100; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .card { @apply rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow duration-200; }
+  .card-hover { @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-indigo-200; }
+  .skeleton { @apply rounded-md bg-slate-200/70; background-image: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); background-size: 400px 100%; background-repeat: no-repeat; animation: shimmer 1.4s linear infinite; }
+  .th { @apply px-4 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .td { @apply px-4 py-2.5 text-sm text-slate-700; }
+}
+@keyframes fa-pulse { 0%,100% { opacity: 1 } 50% { opacity: .5 } }
+@keyframes shimmer { 0% { background-position: -400px 0 } 100% { background-position: 400px 0 } }
+@keyframes fa-bar { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.page-enter { animation: fade-up .4s cubic-bezier(.22,1,.36,1) backwards; }
+@keyframes fade-up { 0% { opacity: 0; transform: translateY(10px) } 100% { opacity: 1; transform: none } }
+.progress-bar { transform-origin: left; animation: fa-bar .9s cubic-bezier(.22,1,.36,1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

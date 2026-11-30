@@ -1,0 +1,40 @@
+{
+  "name": "faceattend-desktop",
+  "productName": "FaceAttend",
+  "version": "1.0.0",
+  "description": "Offline face recognition attendance",
+  "main": "main.js",
+  "author": "FaceAttend",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.faceattend.app",
+    "productName": "FaceAttend",
+    "directories": { "output": "release" },
+    "files": ["main.js", "package.json", "build/**"],
+    "extraResources": [
+      { "from": "../backend/dist/faceattend-backend", "to": "backend" }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "FaceAttend"
+    },
+    "portable": { "artifactName": "FaceAttend-Portable-${version}.exe" }
+  }
+}
